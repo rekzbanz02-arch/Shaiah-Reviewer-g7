@@ -1,0 +1,1826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English 7 | Term 2 Final Examination</title>
+<style>
+  /* ============================================================
+     THEME TOKENS — change these to reskin the whole app.
+     (e.g. swap in a navy/gold/maroon set for a different project)
+     ============================================================ */
+  :root{
+    --ink:#1c2321;
+    --ink-soft:#5b6360;
+    --paper:#faf9f6;
+    --panel:#ffffff;
+    --border:#e3e0d8;
+    --accent:#2b3a67;
+    --accent-soft:#e9ecf5;
+    --good:#1e7b4d;
+    --good-soft:#e6f4ec;
+    --bad:#b23a48;
+    --bad-soft:#fbeaec;
+    --radius:10px;
+    --serif: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', serif;
+    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:var(--sans);
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .app{max-width:760px;margin:0 auto;padding:1.5rem 1.25rem 4rem;}
+
+  .app-head{margin-bottom:1.25rem;}
+  .app-head h1{
+    font-family:var(--serif);
+    font-size:1.7rem;
+    margin:0 0 .25rem;
+    letter-spacing:-0.01em;
+  }
+  .app-head p.subtitle{margin:0;color:var(--ink-soft);font-size:.95rem;}
+
+  /* ---------- Tabs ---------- */
+  .tabs{display:flex;gap:.5rem;border-bottom:1px solid var(--border);margin-bottom:1.5rem;}
+  .tab-btn{
+    appearance:none;border:none;background:none;cursor:pointer;
+    font-family:var(--sans);font-size:1rem;font-weight:600;color:var(--ink-soft);
+    padding:.7rem .25rem;border-bottom:2px solid transparent;margin-bottom:-1px;
+  }
+  .tab-btn.active{color:var(--accent);border-bottom-color:var(--accent);}
+  .tab-btn:focus-visible, .btn:focus-visible, .choice:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+  .tab-panel{display:none;}
+  .tab-panel.active{display:block;}
+
+  /* ---------- Reviewer: outline ---------- */
+  .outline{
+    background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
+    padding:1rem 1.25rem;margin-bottom:1.5rem;
+  }
+  .outline h2{font-family:var(--serif);font-size:1.1rem;margin:0 0 .5rem;}
+  .outline ol{margin:0;padding-left:1.2rem;}
+  .outline li{margin-bottom:.3rem;}
+  .outline a{color:var(--accent);text-decoration:none;}
+  .outline a:hover{text-decoration:underline;}
+
+  /* ---------- Reviewer: accordion ---------- */
+  .accordion-item{
+    border:1px solid var(--border);border-radius:var(--radius);
+    margin-bottom:.75rem;background:var(--panel);overflow:hidden;
+  }
+  .accordion-header{
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;
+    padding:.9rem 1.1rem;cursor:pointer;user-select:none;
+  }
+  .accordion-header h3{
+    font-family:var(--serif);font-size:1.05rem;margin:0;font-weight:600;
+  }
+  .accordion-header .chevron{
+    flex:0 0 auto;transition:transform .2s ease;color:var(--ink-soft);
+  }
+  .accordion-item.open .chevron{transform:rotate(180deg);}
+  .accordion-body{max-height:0;overflow:hidden;transition:max-height .25s ease;}
+  .accordion-body-inner{padding:0 1.1rem 1.1rem;color:var(--ink);}
+  .accordion-body-inner p{margin:.4rem 0;}
+  .accordion-body-inner ul{margin:.4rem 0;padding-left:1.2rem;}
+  .accordion-body-inner strong{color:var(--accent);}
+
+  /* ---------- Quiz: shared ---------- */
+  .card{
+    background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
+    padding:1.25rem;
+  }
+  .btn{
+    appearance:none;border:1px solid var(--border);background:var(--panel);
+    color:var(--ink);font-family:var(--sans);font-size:.95rem;font-weight:600;
+    padding:.6rem 1.1rem;border-radius:8px;cursor:pointer;
+  }
+  .btn:disabled{opacity:.45;cursor:not-allowed;}
+  .btn-primary{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .btn-primary:hover:not(:disabled){opacity:.92;}
+
+  .quiz-start select{
+    font-family:var(--sans);font-size:.95rem;padding:.4rem .6rem;
+    border:1px solid var(--border);border-radius:8px;margin:.5rem 0 1rem;
+  }
+  .quiz-start label{display:block;font-weight:600;font-size:.9rem;margin-top:.75rem;}
+  #bank-info{color:var(--ink-soft);font-size:.9rem;}
+
+  .progress-bar{height:6px;background:var(--border);border-radius:99px;overflow:hidden;margin-bottom:.4rem;}
+  .progress-fill{height:100%;background:var(--accent);width:0%;transition:width .2s ease;}
+  #progress-label{color:var(--ink-soft);font-size:.85rem;margin:0 0 1rem;}
+
+  .question-card h3{font-family:var(--serif);font-size:1.15rem;margin:0 0 1rem;line-height:1.4;}
+  .question-type-tag{
+    display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;
+    letter-spacing:.03em;color:var(--accent);background:var(--accent-soft);
+    padding:.15rem .5rem;border-radius:99px;margin-bottom:.6rem;
+  }
+
+  .choice-list{display:flex;flex-direction:column;gap:.55rem;}
+  .choice{
+    display:flex;align-items:flex-start;gap:.6rem;
+    border:1px solid var(--border);border-radius:8px;padding:.65rem .8rem;
+    cursor:pointer;background:var(--panel);
+  }
+  .choice:hover{border-color:var(--accent);}
+  .choice.selected{border-color:var(--accent);background:var(--accent-soft);}
+  .choice input{margin-top:.2rem;}
+  .choice .choice-text{flex:1;}
+
+  .id-answer-input{
+    width:100%;font-family:var(--sans);font-size:1rem;padding:.6rem .7rem;
+    border:1px solid var(--border);border-radius:8px;
+  }
+
+  .quiz-nav{display:flex;justify-content:space-between;gap:.75rem;margin-top:1.5rem;}
+  .quiz-nav .spacer{flex:1;}
+
+  /* ---------- Results ---------- */
+  .score-hero{
+    text-align:center;padding:1.5rem 1rem;background:var(--accent-soft);
+    border-radius:var(--radius);margin-bottom:1.25rem;
+  }
+  .score-hero .big-score{font-family:var(--serif);font-size:2.4rem;color:var(--accent);margin:0;}
+  .score-hero p{margin:.25rem 0 0;color:var(--ink-soft);}
+
+  .review-item .accordion-header{background:var(--panel);}
+  .review-item.correct .status-dot{background:var(--good);}
+  .review-item.incorrect .status-dot{background:var(--bad);}
+  .status-dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;display:inline-block;margin-right:.5rem;}
+  .review-your-answer{color:var(--bad);}
+  .review-correct-answer{color:var(--good);}
+  .review-explanation{margin-top:.5rem;padding-top:.5rem;border-top:1px dashed var(--border);}
+
+  #retake-btn{margin-top:1.25rem;}
+
+  footer.app-foot{text-align:center;color:var(--ink-soft);font-size:.8rem;margin-top:2.5rem;}
+
+  @media (max-width:480px){
+    .app{padding:1.1rem 1rem 3rem;}
+    .app-head h1{font-size:1.4rem;}
+    .score-hero .big-score{font-size:2rem;}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="app-head">
+    <h1>English 7 | Term 2 Final Examination</h1>
+    <p class="subtitle">Interactive study reviewer • Learn the concepts, practice the skills, and check your understanding.</p>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="reviewer" role="tab" aria-selected="true">Reviewer</button>
+    <button class="tab-btn" data-tab="quiz" role="tab" aria-selected="false">Quiz</button>
+  </nav>
+
+  <!-- ================= REVIEWER TAB ================= -->
+  <section id="reviewer" class="tab-panel active" role="tabpanel">
+    <div class="outline">
+      <h2>Outline</h2>
+      <ol id="outline-list"><!-- filled by JS to match accordion sections --></ol>
+    </div>
+    <div id="accordion-root">
+      <div class="accordion-item" id="topic-1">
+      <div class="accordion-header">
+        <h3>Context Clues</h3>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">
+          
+<p><strong>Context clues</strong> are hints in the words and sentences around an unfamiliar word. They help readers work out meaning without using a dictionary. They are useful in both literary texts (stories and poems) and informational texts (news and articles).</p>
+<p><strong>Five types of context clues</strong></p>
+<ul>
+<li><strong>Definition clue:</strong> The sentence directly explains the word. Watch for <em>is, means, refers to, is called,</em> and <em>that is</em>. Example: “A nomad is a person who moves from place to place.”</li>
+<li><strong>Synonym clue:</strong> A nearby word has a similar meaning. Signals include <em>also, similarly, like, as, in other words,</em> and <em>or</em>. Example: “The frail old man was weak.”</li>
+<li><strong>Antonym / contrast clue:</strong> A nearby word has the opposite meaning. Signals include <em>but, unlike, however, on the other hand, while, instead,</em> and <em>in contrast</em>. Example: “Unlike his generous sister, Rico is selfish.”</li>
+<li><strong>Example clue:</strong> Specific examples show the meaning. Signals include <em>such as, for example, for instance, including,</em> and <em>like</em>. Example: “She loves aquatic sports, such as swimming and diving.”</li>
+<li><strong>Inference / general context clue:</strong> No direct definition or signal word is given. Use the whole sentence or paragraph and what it suggests. Example: A boy who has not eaten all day and eats three plates is probably <em>ravenous</em> (very hungry).</li>
+</ul>
+<p><strong>Five-step method</strong></p>
+<ol><li>Find the unfamiliar word.</li><li>Read the words and sentences before and after it.</li><li>Look for signal words and identify the clue type.</li><li>Guess the meaning.</li><li>Put your guess back into the sentence. If it makes sense, it is likely correct.</li></ol>
+<p><strong>Worked example:</strong> “The path was treacherous, but the hikers took the safe road instead.” The word <em>but</em> signals contrast. Since <em>safe</em> is opposite to <em>treacherous</em>, treacherous means <strong>dangerous</strong>.</p>
+<p><strong>Remember:</strong> Definition = directly stated; synonym = same meaning; antonym = opposite meaning; example = examples are listed; inference = use the overall context.</p>
+
+        </div>
+      </div>
+    </div>
+<div class="accordion-item" id="topic-2">
+      <div class="accordion-header">
+        <h3>Analyzing Non-Linear Texts</h3>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">
+          
+<p><strong>Linear texts</strong> are read from beginning to end in sentences and paragraphs, such as stories and essays. <strong>Non-linear texts</strong> communicate information through visuals and other formats that can be read in different orders. Examples include graphs, charts, tables, maps, infographics, and graphical organizers.</p>
+<p><strong>Graphs and charts</strong> organize information visually so readers can quickly notice facts, comparisons, and data.</p>
+<ul>
+<li><strong>Bar graph:</strong> Uses rectangular bars; best for comparing categories, such as learners’ favorite subjects.</li>
+<li><strong>Line graph:</strong> Uses points joined by a line; best for showing changes or trends over time, such as daily temperature.</li>
+<li><strong>Pie chart:</strong> Uses a circle divided into slices; best for showing parts of a whole, such as how a student spends a 24-hour day.</li>
+<li><strong>Table:</strong> Uses rows and columns; best for listing facts and numbers in an organized way.</li>
+</ul>
+<p><strong>Parts of a graph or chart</strong></p>
+<ul><li><strong>Title:</strong> tells the topic or information presented.</li><li><strong>Horizontal (x) and vertical (y) axis labels:</strong> identify the categories and values.</li><li><strong>Scale:</strong> shows the intervals used to measure and represent data, such as 0, 10, 20, 30.</li><li><strong>Source:</strong> tells where the information came from.</li></ul>
+<p><strong>How to read a graph:</strong> (1) Read its title. (2) Read both axis labels. (3) Check the scale and legend. (4) Find the highest, lowest, and any pattern or change. (5) State what the data tells you in one sentence.</p>
+<p><strong>Infographics</strong> combine relevant visuals, symbols, icons, numbers, and brief text to explain a topic. They aim to inform and attract readers. Examples include posters about waste segregation or disaster preparedness with hotlines, safety reminders, and evacuation symbols.</p>
+<p><strong>Graphical organizers</strong> arrange important ideas and show relationships among them:</p>
+<ul><li><strong>Venn diagram:</strong> similarities and differences between two subjects.</li><li><strong>Flowchart / sequence chart:</strong> steps in a process or events in order.</li><li><strong>Mind map / concept map:</strong> related ideas arranged around one central topic.</li></ul>
+<p><strong>Infographic vs. graphical organizer:</strong> An infographic presents information through visuals and brief text to inform and attract. A graphical organizer sorts ideas into a structure to show relationships and support understanding.</p>
+<p><strong>Quick match:</strong> compare categories → bar graph; change over time → line graph; parts of a whole → pie chart; organized facts → table; similarities/differences → Venn diagram; ordered steps → flowchart; many ideas around one topic → mind map; visual facts and short descriptions → infographic.</p>
+
+        </div>
+      </div>
+    </div>
+<div class="accordion-item" id="topic-3">
+      <div class="accordion-header">
+        <h3>Quoting, Paraphrasing, and Summarizing</h3>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">
+          
+<p><strong>Textual evidence</strong> is information taken from a text to support an idea or argument. Always acknowledge the source, for example, “According to Maria Santos (2023)…” or “Santos (2023) explains that…”. Presenting another person’s idea without credit is not acceptable.</p>
+<ul>
+<li><strong>Quoting:</strong> copies the author’s exact words. It always uses quotation marks, keeps the original wording and details, and must cite the source.</li>
+<li><strong>Paraphrasing:</strong> restates the idea in your own words. It is about the same length as the original, keeps the details and meaning, uses no quotation marks, and must cite the source.</li>
+<li><strong>Summarizing:</strong> gives only the central or main idea in your own words. It is shorter than the original, leaves out small details, uses no quotation marks, and must cite the source.</li>
+</ul>
+<p><strong>Worked example</strong></p>
+<p>Original: According to Dr. Marissa Lopez (2024), “Reading aloud every day improves pronunciation, builds confidence, and helps learners remember new words.”</p>
+<ul><li><strong>Quotation:</strong> Lopez (2024) states, “Reading aloud every day improves pronunciation, builds confidence, and helps learners remember new words.”</li><li><strong>Paraphrase:</strong> Lopez (2024) explains that speaking written texts out loud daily makes a learner’s speech clearer, gives them more self-assurance, and helps new vocabulary stick in memory.</li><li><strong>Summary:</strong> Lopez (2024) says that reading aloud benefits learners in several ways.</li></ul>
+<p><strong>Fast identification:</strong> exact words + quotation marks = quotation; different words + similar length + same details = paraphrase; different words + shorter + main idea only = summary.</p>
+<p>A good paraphrase or summary keeps the author’s meaning. It must not add personal opinion or change the message.</p>
+<p><strong>Relevant evidence</strong> directly supports an argument. Ask: “Does this evidence explain or prove my claim?” For the claim “Students should save water at school,” a study showing that closing taps tightly saves hundreds of liters each month is relevant. A report about the number of school subjects is not relevant.</p>
+<p>When choosing a conclusion, match what the evidence actually says. Be careful with extreme words such as <em>only, all,</em> or <em>more important than everything</em> if the evidence does not support them.</p>
+
+        </div>
+      </div>
+    </div>
+<div class="accordion-item" id="topic-4">
+      <div class="accordion-header">
+        <h3>Qualities of Journalistic Articles</h3>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">
+          
+<p>A good news article is <strong>clear, short, accurate, and responsible</strong>. Know what each quality means and what a journalist should do or avoid.</p>
+<ul>
+<li><strong>Simplicity:</strong> clear, easy-to-understand language. Use familiar words and short, direct sentences; explain technical terms. Avoid difficult words and complicated sentences.</li>
+<li><strong>Brevity:</strong> express information clearly using only necessary words. Include relevant information; avoid unnecessary words, repeated ideas, and lengthy explanations.</li>
+<li><strong>Objectivity:</strong> report without personal feelings or bias. Report what happened and let facts speak; avoid presenting opinions as facts or using emotional wording to sway readers.</li>
+<li><strong>Factuality:</strong> present accurate, verified information. Check records, interviews, and data; avoid rumors, exaggeration, and changing facts to attract attention.</li>
+<li><strong>Ethics:</strong> follow moral principles and responsible practices. Respect privacy, credit sources, and tell the truth; avoid sharing private information without permission and sensationalism.</li>
+<li><strong>Fairness:</strong> treat everyone involved equally and respectfully. Give people a chance to respond; avoid favoritism and unfair treatment.</li>
+<li><strong>Balance:</strong> present different sides or viewpoints. Include all relevant sides, such as the administration and students; avoid reporting only one side.</li>
+</ul>
+<p><strong>Fairness vs. balance — do not confuse them:</strong> Fairness concerns <em>how people are treated</em> (equally and respectfully). Balance concerns <em>which viewpoints are included</em> (different sides of an issue).</p>
+<p><strong>Simplicity and brevity in action:</strong> “The inclement weather conditions resulted in the cancellation of the scheduled event” becomes “Bad weather cancelled the event.” “A large number of the learners were in attendance at the assembly that was held in the gymnasium” becomes “Many learners attended the assembly.” The improved versions use plain words and remove unnecessary wording while keeping the main idea.</p>
+<p><strong>Examples of principles:</strong> using an official runner list and participant interviews to report a fun run’s success = factuality; hiding a minor’s name in a sensitive case = ethics/privacy; quoting both principal and students about a school rule = balance; calling a team “terrible” and “lazy” = not objective because it uses personal judgment and emotional language.</p>
+
+        </div>
+      </div>
+    </div>
+<div class="accordion-item" id="topic-5">
+      <div class="accordion-header">
+        <h3>Synthesizing Significant Information</h3>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">
+          
+<p><strong>Synthesizing</strong> means combining important ideas and information from different sources to form a new understanding. It is more than copying: you connect the sources’ ideas and make something meaningful from them.</p>
+<p><strong>Six steps in synthesizing</strong></p>
+<ol><li><strong>Read and Understand:</strong> carefully read each text or source.</li><li><strong>Identify Key Information:</strong> choose the most important and relevant ideas and details from each text.</li><li><strong>Compare Ideas:</strong> find similarities (ideas that are alike) and differences between sources.</li><li><strong>Combine Information:</strong> put key ideas together into one meaningful paragraph or idea.</li><li><strong>Form a Conclusion:</strong> use the combined ideas to make a meaningful conclusion.</li><li><strong>Create Understanding:</strong> arrive at your own new understanding built from all the sources.</li></ol>
+<p><strong>Key terms:</strong> Similarities are ideas alike in two or more sources. Relevant information connects to the topic and is worth including. Combining information means putting key ideas together into one meaningful whole. If a learner only copies, the missing part is the connection of ideas—combining information and forming a conclusion.</p>
+<p><strong>Qualities of a good synthesis:</strong> it includes only important ideas from each source, connects ideas from different sources, uses the writer’s own words, and ends with a clear, meaningful conclusion.</p>
+<p><strong>Example:</strong> Source 1 says recycling reduces garbage. Source 2 says recycling saves energy used to make new products. A synthesis is: “Recycling helps the environment because it lessens waste and also saves the energy needed to make new things.” It combines both ideas and draws a shared conclusion.</p>
+<p><strong>Check yourself:</strong> Copying sentences is not synthesizing. A proper synthesis connects relevant information from multiple sources, expresses it in your own words, and forms a conclusion.</p>
+
+        </div>
+      </div>
+    </div>
+<div class="accordion-item" id="topic-6">
+      <div class="accordion-header">
+        <h3>Identifying Text Types</h3>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">
+          
+<p>Every text is written for a purpose. Ask: <strong>What does the writer want me to do with this text—enjoy a story, learn facts, follow steps, or take a side?</strong></p>
+<ul>
+<li><strong>Narrative:</strong> tells a story. Look for characters, setting, plot, and events in order. Examples: short story, legend, personal story.</li>
+<li><strong>Informative:</strong> explains or gives information. Look for facts, definitions, examples, and headings. Examples: news article, textbook lesson, report.</li>
+<li><strong>Descriptive:</strong> describes a person, place, or thing. Look for sensory details and adjectives. Example: a description of a beach at sunset.</li>
+<li><strong>Persuasive:</strong> tries to convince the reader to believe or do something. Look for an opinion or claim, reasons, evidence, and a call to action. Examples: editorial, advertisement, campaign speech.</li>
+<li><strong>Procedural:</strong> gives steps for doing something. Look for numbered steps, command verbs, and a materials list. Examples: recipe, instructions, how-to guide.</li>
+</ul>
+<p><strong>Memory shortcut:</strong> Narrative = story; Informative = facts; Descriptive = senses and details; Persuasive = convince; Procedural = steps.</p>
+
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- ================= QUIZ TAB ================= -->
+  <section id="quiz" class="tab-panel" role="tabpanel">
+
+    <div id="quiz-start" class="card quiz-start">
+      <h2 style="font-family:var(--serif);margin-top:0;">Ready to test yourself?</h2>
+      <p id="bank-info"></p>
+      <label for="quiz-length">Questions this attempt</label>
+      <select id="quiz-length"></select>
+      <div>
+        <button id="start-quiz-btn" class="btn btn-primary">Start Quiz</button>
+      </div>
+    </div>
+
+    <div id="quiz-player" hidden>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+      <p id="progress-label"></p>
+      <div id="question-card" class="card question-card"></div>
+      <div class="quiz-nav">
+        <button id="prev-btn" class="btn">Previous</button>
+        <span class="spacer"></span>
+        <button id="next-btn" class="btn btn-primary">Next</button>
+        <button id="submit-btn" class="btn btn-primary" hidden>Submit Quiz</button>
+      </div>
+    </div>
+
+    <div id="quiz-results" hidden>
+      <div class="score-hero">
+        <p class="big-score" id="score-big">0%</p>
+        <p id="score-summary"></p>
+      </div>
+      <div id="review-root"></div>
+      <button id="retake-btn" class="btn btn-primary">Retake (new set)</button>
+    </div>
+
+  </section>
+
+  <footer class="app-foot">English 7 Term 2 Final Examination • 92 practice questions • Built from your study guide</footer>
+</div>
+
+<script>
+/* ============================================================
+   QUESTION BANK — replace with the generated items.
+   Schema (see references/question-design.md for full detail):
+   {
+     id: "q1",
+     topic: "Topic name",              // must match an accordion section id/title
+     type: "mcq" | "truefalse" | "multiselect" | "identification",
+     question: "Question text",
+     choices: ["A","B","C","D"],       // mcq / multiselect only
+     answer: "B",                      // mcq: string. truefalse: true/false.
+                                        // multiselect: array of strings.
+                                        // identification: string OR array of acceptable strings
+     explanation: "Why this is the answer, in one or two sentences."
+   }
+   ============================================================ */
+const QUIZ_BANK = [
+  {
+    "id": "q1",
+    "topic": "Context Clues",
+    "type": "identification",
+    "question": "What are hints in nearby words and sentences that help readers understand an unfamiliar word called?",
+    "answer": "context clues",
+    "explanation": "Context clues provide meaning hints without requiring a dictionary."
+  },
+  {
+    "id": "q2",
+    "topic": "Context Clues",
+    "type": "mcq",
+    "question": "Which clue type directly states the meaning of an unfamiliar word?",
+    "choices": [
+      "Synonym clue",
+      "Definition clue",
+      "Inference clue",
+      "Example clue"
+    ],
+    "answer": "Definition clue",
+    "explanation": "A definition clue gives the meaning in the sentence itself."
+  },
+  {
+    "id": "q3",
+    "topic": "Context Clues",
+    "type": "truefalse",
+    "question": "A synonym clue uses a nearby word with a similar meaning.",
+    "answer": "True",
+    "explanation": "Synonyms have similar meanings, so a nearby synonym can explain an unfamiliar word."
+  },
+  {
+    "id": "q4",
+    "topic": "Context Clues",
+    "type": "mcq",
+    "question": "Which signal word most strongly suggests an antonym or contrast clue?",
+    "choices": [
+      "similarly",
+      "including",
+      "however",
+      "for example"
+    ],
+    "answer": "however",
+    "explanation": "Contrast signal words point to opposite ideas."
+  },
+  {
+    "id": "q5",
+    "topic": "Context Clues",
+    "type": "mcq",
+    "question": "“A nomad is a person who moves from place to place.” Which clue is used?",
+    "choices": [
+      "Inference clue",
+      "Definition clue",
+      "Antonym clue",
+      "Example clue"
+    ],
+    "answer": "Definition clue",
+    "explanation": "The sentence directly explains what a nomad is."
+  },
+  {
+    "id": "q6",
+    "topic": "Context Clues",
+    "type": "mcq",
+    "question": "“The frail old man was weak and needed help.” Which clue helps explain frail?",
+    "choices": [
+      "Antonym clue",
+      "Example clue",
+      "Synonym clue",
+      "Definition clue"
+    ],
+    "answer": "Synonym clue",
+    "explanation": "Weak has a similar meaning to frail."
+  },
+  {
+    "id": "q7",
+    "topic": "Context Clues",
+    "type": "mcq",
+    "question": "“Unlike his generous sister, Rico is selfish.” Which clue type is used?",
+    "choices": [
+      "Definition clue",
+      "Antonym / contrast clue",
+      "Inference clue",
+      "Example clue"
+    ],
+    "answer": "Antonym / contrast clue",
+    "explanation": "Unlike introduces an opposing quality; generous contrasts with selfish."
+  },
+  {
+    "id": "q8",
+    "topic": "Context Clues",
+    "type": "mcq",
+    "question": "“She loves aquatic sports, such as swimming and diving.” Which clue type is used?",
+    "choices": [
+      "Synonym clue",
+      "Inference clue",
+      "Example clue",
+      "Antonym clue"
+    ],
+    "answer": "Example clue",
+    "explanation": "Swimming and diving are examples that clarify aquatic sports."
+  },
+  {
+    "id": "q9",
+    "topic": "Context Clues",
+    "type": "mcq",
+    "question": "A boy has not eaten all day and eats three plates of rice. What does ravenous most likely mean?",
+    "choices": [
+      "Very sleepy",
+      "Very hungry",
+      "Very angry",
+      "Very quiet"
+    ],
+    "answer": "Very hungry",
+    "explanation": "The whole situation suggests extreme hunger even though no direct definition is given."
+  },
+  {
+    "id": "q10",
+    "topic": "Context Clues",
+    "type": "identification",
+    "question": "Which context-clue type has no direct signal and requires using the whole sentence or paragraph?",
+    "answer": "inference",
+    "explanation": "Inference relies on the general context rather than a stated clue."
+  },
+  {
+    "id": "q11",
+    "topic": "Context Clues",
+    "type": "multiselect",
+    "question": "Which words can signal an antonym or contrast clue?",
+    "choices": [
+      "but",
+      "similarly",
+      "unlike",
+      "however",
+      "for example"
+    ],
+    "answer": [
+      "but",
+      "unlike",
+      "however"
+    ],
+    "explanation": "These words introduce contrast; 'similarly' signals a synonym and 'such as' signals examples."
+  },
+  {
+    "id": "q12",
+    "topic": "Context Clues",
+    "type": "multiselect",
+    "question": "Which are common signals for an example clue?",
+    "choices": [
+      "such as",
+      "for example",
+      "for instance",
+      "however",
+      "including"
+    ],
+    "answer": [
+      "such as",
+      "for example",
+      "for instance",
+      "including"
+    ],
+    "explanation": "These expressions introduce examples that illustrate a word or idea."
+  },
+  {
+    "id": "q13",
+    "topic": "Context Clues",
+    "type": "truefalse",
+    "question": "The word 'means' can signal a definition clue.",
+    "answer": "True",
+    "explanation": "A definition clue often uses signals such as is, means, refers to, or is called."
+  },
+  {
+    "id": "q14",
+    "topic": "Context Clues",
+    "type": "mcq",
+    "question": "What should a reader do after guessing the meaning of an unfamiliar word?",
+    "choices": [
+      "Immediately stop reading",
+      "Replace the word with any synonym",
+      "Put the guess back into the sentence and check whether it makes sense.",
+      "Ignore the surrounding sentences"
+    ],
+    "answer": "Put the guess back into the sentence and check whether it makes sense.",
+    "explanation": "Testing the guess in context helps confirm whether the meaning fits."
+  },
+  {
+    "id": "q15",
+    "topic": "Context Clues",
+    "type": "identification",
+    "question": "In “The path was treacherous, but the hikers took the safe road instead,” what does treacherous mean?",
+    "answer": "dangerous",
+    "explanation": "The word but signals contrast, and safe is the opposite of dangerous."
+  },
+  {
+    "id": "q16",
+    "topic": "Analyzing Non-Linear Texts",
+    "type": "mcq",
+    "question": "How are non-linear texts different from linear texts?",
+    "choices": [
+      "They must always be read aloud",
+      "They present information through visuals and formats that can be read in different orders.",
+      "They contain no information",
+      "They are always fictional"
+    ],
+    "answer": "They present information through visuals and formats that can be read in different orders.",
+    "explanation": "Linear texts proceed through sentences and paragraphs; non-linear formats organize information visually or spatially."
+  },
+  {
+    "id": "q17",
+    "topic": "Analyzing Non-Linear Texts",
+    "type": "truefalse",
+    "question": "A story or essay is an example of a linear text.",
+    "answer": "True",
+    "explanation": "Stories and essays are generally read from beginning to end in sentences and paragraphs."
+  },
+  {
+    "id": "q18",
+    "topic": "Analyzing Non-Linear Texts",
+    "type": "mcq",
+    "question": "Which graph is best for comparing favorite subjects among learners?",
+    "choices": [
+      "Line graph",
+      "Pie chart",
+      "Bar graph",
+      "Flowchart"
+    ],
+    "answer": "Bar graph",
+    "explanation": "Rectangular bars make category comparisons easy."
+  },
+  {
+    "id": "q19",
+    "topic": "Analyzing Non-Linear Texts",
+    "type": "mcq",
+    "question": "Which graph best shows daily temperature changes across a week?",
+    "choices": [
+      "Pie chart",
+      "Line graph",
+      "Venn diagram",
+      "Table"
+    ],
+    "answer": "Line graph",
+    "explanation": "Points joined by a line show trends and changes over time."
+  },
+  {
+    "id": "q20",
+    "topic": "Analyzing Non-Linear Texts",
+    "type": "mcq",
+    "question": "Which visual is best for showing how a student divides a 24-hour day among activities?",
+    "choices": [
+      "Bar graph",
+      "Line graph",
+      "Pie chart",
+      "Flowchart"
+    ],
+    "answer": "Pie chart",
+    "explanation": "A pie chart shows parts of a whole."
+  },
+  {
+    "id": "q21",
+    "topic": "Analyzing Non-Linear Texts",
+    "type": "mcq",
+    "question": "Which format organizes facts and numbers in rows and columns?",
+    "choices": [
+      "Table",
+      "Infographic",
+      "Mind map",
+      "Line graph"
+    ],
+    "answer": "Table",
+    "explanation": "Tables use rows and columns to list information clearly."
+  },
+  {
+    "id": "q22",
+    "topic": "Analyzing Non-Linear Texts",
+    "type": "identification",
+    "question": "What part of a graph tells the topic or information being presented?",
+    "answer": "title",
+    "explanation": "The title identifies what the graph is about."
+  },
+  {
+    "id": "q23",
+    "topic": "Analyzing Non-Linear Texts",
+    "type": "identification",
+    "question": "What do the horizontal (x) and vertical (y) axis labels identify?",
+    "answer": "categories and values",
+    "explanation": "Axis labels tell readers what categories and values are being shown."
+  },
+  {
+    "id": "q24",
+    "topic": "Analyzing Non-Linear Texts",
+    "type": "identification",
+    "question": "What part of a graph shows measurement intervals such as 0, 10, 20, and 30?",
+    "answer": "scale",
+    "explanation": "The scale defines the intervals used to represent data."
+  },
+  {
+    "id": "q25",
+    "topic": "Analyzing Non-Linear Texts",
+    "type": "identification",
+    "question": "What graph or chart part tells where the information came from?",
+    "answer": "source",
+    "explanation": "The source identifies the origin of the information."
+  },
+  {
+    "id": "q26",
+    "topic": "Analyzing Non-Linear Texts",
+    "type": "multiselect",
+    "question": "Which actions are part of the guide's process for reading a graph?",
+    "choices": [
+      "Read the title",
+      "Read both axis labels",
+      "Check the scale and legend",
+      "Look for highest, lowest, and patterns",
+      "State the data in one sentence",
+      "Ignore the scale"
+    ],
+    "answer": [
+      "Read the title",
+      "Read both axis labels",
+      "Check the scale and legend",
+      "Look for highest, lowest, and patterns",
+      "State the data in one sentence"
+    ],
+    "explanation": "These actions help identify the topic, understand measurements, inspect values, and express the main finding."
+  },
+  {
+    "id": "q27",
+    "topic": "Analyzing Non-Linear Texts",
+    "type": "mcq",
+    "question": "What is an infographic?",
+    "choices": [
+      "A paragraph-only story",
+      "A presentation that combines visuals, symbols, numbers, and brief text to explain a topic.",
+      "A list of unrelated definitions",
+      "A chart that only shows trends over time"
+    ],
+    "answer": "A presentation that combines visuals, symbols, numbers, and brief text to explain a topic.",
+    "explanation": "An infographic uses concise text and visual elements to communicate information and attract readers."
+  },
+  {
+    "id": "q28",
+    "topic": "Analyzing Non-Linear Texts",
+    "type": "mcq",
+    "question": "Which graphical organizer shows similarities and differences between two subjects?",
+    "choices": [
+      "Flowchart",
+      "Mind map",
+      "Venn diagram",
+      "Pie chart"
+    ],
+    "answer": "Venn diagram",
+    "explanation": "A Venn diagram makes shared and different features visible."
+  },
+  {
+    "id": "q29",
+    "topic": "Analyzing Non-Linear Texts",
+    "type": "mcq",
+    "question": "Which organizer shows steps in a process or events in order?",
+    "choices": [
+      "Venn diagram",
+      "Flowchart / sequence chart",
+      "Mind map",
+      "Pie chart"
+    ],
+    "answer": "Flowchart / sequence chart",
+    "explanation": "A flowchart or sequence chart presents an ordered process."
+  },
+  {
+    "id": "q30",
+    "topic": "Analyzing Non-Linear Texts",
+    "type": "mcq",
+    "question": "Which organizer arranges related ideas around one central topic?",
+    "choices": [
+      "Mind map / concept map",
+      "Venn diagram",
+      "Bar graph",
+      "Table"
+    ],
+    "answer": "Mind map / concept map",
+    "explanation": "A mind map groups connected ideas around a central concept."
+  },
+  {
+    "id": "q31",
+    "topic": "Analyzing Non-Linear Texts",
+    "type": "truefalse",
+    "question": "An infographic and a graphical organizer have exactly the same purpose.",
+    "answer": "False",
+    "explanation": "An infographic informs and attracts through visuals; a graphical organizer sorts ideas and shows relationships."
+  },
+  {
+    "id": "q32",
+    "topic": "Analyzing Non-Linear Texts",
+    "type": "mcq",
+    "question": "A poster uses icons, evacuation symbols, hotlines, and short safety reminders. What is it?",
+    "choices": [
+      "Venn diagram",
+      "Infographic",
+      "Flowchart",
+      "Line graph"
+    ],
+    "answer": "Infographic",
+    "explanation": "It combines visual symbols and concise information to explain a topic."
+  },
+  {
+    "id": "q33",
+    "topic": "Analyzing Non-Linear Texts",
+    "type": "mcq",
+    "question": "A learner wants to compare similarities and differences between two types of texts. Which should be used?",
+    "choices": [
+      "Pie chart",
+      "Mind map",
+      "Venn diagram",
+      "Bar graph"
+    ],
+    "answer": "Venn diagram",
+    "explanation": "The Venn diagram is specifically used to show similarities and differences."
+  },
+  {
+    "id": "q34",
+    "topic": "Quoting, Paraphrasing, and Summarizing",
+    "type": "identification",
+    "question": "What is information taken from a text to support an idea or argument called?",
+    "answer": "textual evidence",
+    "explanation": "Textual evidence supports a claim or argument with information from a source."
+  },
+  {
+    "id": "q35",
+    "topic": "Quoting, Paraphrasing, and Summarizing",
+    "type": "truefalse",
+    "question": "A writer must acknowledge the source when quoting, paraphrasing, or summarizing.",
+    "answer": "True",
+    "explanation": "All three methods use information from a source, so each requires source credit."
+  },
+  {
+    "id": "q36",
+    "topic": "Quoting, Paraphrasing, and Summarizing",
+    "type": "mcq",
+    "question": "Which method copies an author's exact words?",
+    "choices": [
+      "Paraphrasing",
+      "Summarizing",
+      "Quoting",
+      "Synthesizing"
+    ],
+    "answer": "Quoting",
+    "explanation": "A quotation reproduces the original wording exactly."
+  },
+  {
+    "id": "q37",
+    "topic": "Quoting, Paraphrasing, and Summarizing",
+    "type": "mcq",
+    "question": "Which method restates an idea in your own words while keeping its details and about the same length?",
+    "choices": [
+      "Quoting",
+      "Paraphrasing",
+      "Summarizing",
+      "Listing"
+    ],
+    "answer": "Paraphrasing",
+    "explanation": "A paraphrase changes the wording but preserves the details and meaning."
+  },
+  {
+    "id": "q38",
+    "topic": "Quoting, Paraphrasing, and Summarizing",
+    "type": "mcq",
+    "question": "Which method gives only the central idea and is shorter than the original?",
+    "choices": [
+      "Quoting",
+      "Paraphrasing",
+      "Summarizing",
+      "Citing"
+    ],
+    "answer": "Summarizing",
+    "explanation": "A summary removes smaller details and keeps the main idea."
+  },
+  {
+    "id": "q39",
+    "topic": "Quoting, Paraphrasing, and Summarizing",
+    "type": "truefalse",
+    "question": "Quotation marks are always used when directly quoting an author's words.",
+    "answer": "True",
+    "explanation": "Quotation marks show that the wording is copied exactly from the source."
+  },
+  {
+    "id": "q40",
+    "topic": "Quoting, Paraphrasing, and Summarizing",
+    "type": "truefalse",
+    "question": "A paraphrase and a summary both require quotation marks.",
+    "answer": "False",
+    "explanation": "They use the writer's own words, so quotation marks are not required; source citation is still required."
+  },
+  {
+    "id": "q41",
+    "topic": "Quoting, Paraphrasing, and Summarizing",
+    "type": "multiselect",
+    "question": "Which statements about quoting are correct?",
+    "choices": [
+      "Uses the author's exact words",
+      "Uses quotation marks",
+      "Keeps the original details",
+      "Cites the source",
+      "Must be shorter than the original"
+    ],
+    "answer": [
+      "Uses the author's exact words",
+      "Uses quotation marks",
+      "Keeps the original details",
+      "Cites the source"
+    ],
+    "explanation": "A quotation reproduces the source exactly and must be marked and credited."
+  },
+  {
+    "id": "q42",
+    "topic": "Quoting, Paraphrasing, and Summarizing",
+    "type": "multiselect",
+    "question": "Which statements describe a good paraphrase?",
+    "choices": [
+      "Uses your own words",
+      "Keeps the details and meaning",
+      "Is about the same length as the original",
+      "Cites the source",
+      "Uses quotation marks"
+    ],
+    "answer": [
+      "Uses your own words",
+      "Keeps the details and meaning",
+      "Is about the same length as the original",
+      "Cites the source"
+    ],
+    "explanation": "A paraphrase changes the wording but retains the source's meaning and details, with source credit."
+  },
+  {
+    "id": "q43",
+    "topic": "Quoting, Paraphrasing, and Summarizing",
+    "type": "mcq",
+    "question": "Which is the best clue that a passage is a summary?",
+    "choices": [
+      "It copies exact wording",
+      "It is longer and adds opinions",
+      "It is shorter and gives only the main idea.",
+      "It changes the author's message"
+    ],
+    "answer": "It is shorter and gives only the main idea.",
+    "explanation": "A summary condenses the original by leaving out smaller details."
+  },
+  {
+    "id": "q44",
+    "topic": "Quoting, Paraphrasing, and Summarizing",
+    "type": "truefalse",
+    "question": "A paraphrase or summary may add the writer's personal opinion as long as the source is cited.",
+    "answer": "False",
+    "explanation": "A good paraphrase or summary keeps the author's meaning and does not add personal opinion."
+  },
+  {
+    "id": "q45",
+    "topic": "Quoting, Paraphrasing, and Summarizing",
+    "type": "mcq",
+    "question": "A claim says students should save water at school. Which evidence is relevant?",
+    "choices": [
+      "A report lists the subjects taught at school.",
+      "A study says closing taps tightly can save hundreds of liters each month.",
+      "A survey lists the colors of classroom walls.",
+      "A story describes a school sports event."
+    ],
+    "answer": "A study says closing taps tightly can save hundreds of liters each month.",
+    "explanation": "This evidence directly supports the water-saving claim; information about school subjects does not."
+  },
+  {
+    "id": "q46",
+    "topic": "Quoting, Paraphrasing, and Summarizing",
+    "type": "truefalse",
+    "question": "A report about the number of subjects taught in school is relevant evidence for the claim that students should save water.",
+    "answer": "False",
+    "explanation": "The report does not explain or prove anything about saving water."
+  },
+  {
+    "id": "q47",
+    "topic": "Quoting, Paraphrasing, and Summarizing",
+    "type": "mcq",
+    "question": "When choosing a conclusion from evidence, what should you do?",
+    "choices": [
+      "Choose the strongest-sounding statement",
+      "Choose a conclusion that matches what the evidence actually says.",
+      "Assume the evidence proves every possible claim",
+      "Prefer answers with words like 'all' and 'only'"
+    ],
+    "answer": "Choose a conclusion that matches what the evidence actually says.",
+    "explanation": "A conclusion must stay within what the evidence supports rather than making exaggerated claims."
+  },
+  {
+    "id": "q48",
+    "topic": "Quoting, Paraphrasing, and Summarizing",
+    "type": "identification",
+    "question": "Which evidence-use method uses exact original words and quotation marks?",
+    "answer": "quotation",
+    "explanation": "Exact wording marked with quotation marks is a direct quotation."
+  },
+  {
+    "id": "q49",
+    "topic": "Qualities of Journalistic Articles",
+    "type": "mcq",
+    "question": "Which journalistic quality means using clear, easy-to-understand language?",
+    "choices": [
+      "Brevity",
+      "Objectivity",
+      "Simplicity",
+      "Balance"
+    ],
+    "answer": "Simplicity",
+    "explanation": "Simplicity favors familiar words, direct sentences, and explanations of technical terms."
+  },
+  {
+    "id": "q50",
+    "topic": "Qualities of Journalistic Articles",
+    "type": "mcq",
+    "question": "Which quality means expressing information clearly using only necessary words?",
+    "choices": [
+      "Factuality",
+      "Brevity",
+      "Fairness",
+      "Ethics"
+    ],
+    "answer": "Brevity",
+    "explanation": "Brevity removes unnecessary words and repeated ideas while keeping relevant information."
+  },
+  {
+    "id": "q51",
+    "topic": "Qualities of Journalistic Articles",
+    "type": "mcq",
+    "question": "Reporting without personal feelings or bias is called what?",
+    "choices": [
+      "Objectivity",
+      "Balance",
+      "Simplicity",
+      "Factuality"
+    ],
+    "answer": "Objectivity",
+    "explanation": "Objectivity reports what happened and lets facts speak instead of presenting opinions as facts."
+  },
+  {
+    "id": "q52",
+    "topic": "Qualities of Journalistic Articles",
+    "type": "mcq",
+    "question": "Checking records, interviews, and data to ensure information is accurate demonstrates what?",
+    "choices": [
+      "Ethics",
+      "Fairness",
+      "Factuality",
+      "Brevity"
+    ],
+    "answer": "Factuality",
+    "explanation": "Factuality requires accurate and verified information rather than rumors or exaggeration."
+  },
+  {
+    "id": "q53",
+    "topic": "Qualities of Journalistic Articles",
+    "type": "mcq",
+    "question": "Respecting privacy, crediting sources, and telling the truth are examples of what?",
+    "choices": [
+      "Balance",
+      "Ethics",
+      "Simplicity",
+      "Objectivity"
+    ],
+    "answer": "Ethics",
+    "explanation": "Ethics concerns moral principles and responsible reporting practices."
+  },
+  {
+    "id": "q54",
+    "topic": "Qualities of Journalistic Articles",
+    "type": "mcq",
+    "question": "Treating everyone involved equally and respectfully is which quality?",
+    "choices": [
+      "Balance",
+      "Fairness",
+      "Factuality",
+      "Brevity"
+    ],
+    "answer": "Fairness",
+    "explanation": "Fairness focuses on respectful and equal treatment and giving people a chance to respond."
+  },
+  {
+    "id": "q55",
+    "topic": "Qualities of Journalistic Articles",
+    "type": "mcq",
+    "question": "Including different sides or viewpoints of an issue demonstrates what?",
+    "choices": [
+      "Fairness",
+      "Ethics",
+      "Balance",
+      "Simplicity"
+    ],
+    "answer": "Balance",
+    "explanation": "Balance concerns including the relevant viewpoints rather than reporting only one side."
+  },
+  {
+    "id": "q56",
+    "topic": "Qualities of Journalistic Articles",
+    "type": "truefalse",
+    "question": "Fairness and balance mean exactly the same thing in journalism.",
+    "answer": "False",
+    "explanation": "Fairness is about treatment of people; balance is about including different viewpoints."
+  },
+  {
+    "id": "q57",
+    "topic": "Qualities of Journalistic Articles",
+    "type": "mcq",
+    "question": "An article quotes both the principal and students about a new school rule. Which quality is shown?",
+    "choices": [
+      "Factuality",
+      "Balance",
+      "Brevity",
+      "Simplicity"
+    ],
+    "answer": "Balance",
+    "explanation": "Including the administration's and students' viewpoints presents more than one side."
+  },
+  {
+    "id": "q58",
+    "topic": "Qualities of Journalistic Articles",
+    "type": "mcq",
+    "question": "A reporter gives a minor's name in a sensitive case without permission. Which quality is being neglected?",
+    "choices": [
+      "Brevity",
+      "Ethics",
+      "Balance",
+      "Simplicity"
+    ],
+    "answer": "Ethics",
+    "explanation": "Responsible reporting respects privacy, especially in sensitive situations."
+  },
+  {
+    "id": "q59",
+    "topic": "Qualities of Journalistic Articles",
+    "type": "mcq",
+    "question": "A reporter calls a team “terrible” and “lazy” in a news report. What is the problem?",
+    "choices": [
+      "The report lacks brevity only.",
+      "The report is not objective.",
+      "The report is too balanced.",
+      "The report is procedural."
+    ],
+    "answer": "The report is not objective.",
+    "explanation": "The emotional labels express personal judgment rather than neutral reporting."
+  },
+  {
+    "id": "q60",
+    "topic": "Qualities of Journalistic Articles",
+    "type": "mcq",
+    "question": "A reporter uses an official list of runners and participant interviews to report a fun run's success. Which quality is demonstrated?",
+    "choices": [
+      "Ethics",
+      "Objectivity",
+      "Factuality",
+      "Simplicity"
+    ],
+    "answer": "Factuality",
+    "explanation": "Official records and interviews are sources used to verify information."
+  },
+  {
+    "id": "q61",
+    "topic": "Qualities of Journalistic Articles",
+    "type": "truefalse",
+    "question": "A journalist should avoid unnecessary repetition to maintain brevity.",
+    "answer": "True",
+    "explanation": "Brevity means using only the words and information needed to communicate clearly."
+  },
+  {
+    "id": "q62",
+    "topic": "Qualities of Journalistic Articles",
+    "type": "mcq",
+    "question": "Which sentence best demonstrates simplicity and brevity?",
+    "choices": [
+      "The inclement weather conditions resulted in the cancellation of the scheduled event.",
+      "Bad weather cancelled the event.",
+      "The prevailing meteorological circumstances necessitated event cancellation.",
+      "Due to weather conditions that were inclement, the scheduled event was cancelled."
+    ],
+    "answer": "Bad weather cancelled the event.",
+    "explanation": "The sentence uses familiar words and removes unnecessary wording while preserving the main idea."
+  },
+  {
+    "id": "q63",
+    "topic": "Qualities of Journalistic Articles",
+    "type": "mcq",
+    "question": "A journalist gives people involved a chance to respond and avoids favoritism. Which quality is emphasized?",
+    "choices": [
+      "Balance",
+      "Fairness",
+      "Brevity",
+      "Factuality"
+    ],
+    "answer": "Fairness",
+    "explanation": "Giving people a chance to respond and avoiding favoritism are practices of fair treatment."
+  },
+  {
+    "id": "q64",
+    "topic": "Synthesizing Significant Information",
+    "type": "identification",
+    "question": "What is combining important ideas from different sources to form a new understanding called?",
+    "answer": "synthesizing",
+    "explanation": "Synthesis connects information from multiple sources instead of merely copying."
+  },
+  {
+    "id": "q65",
+    "topic": "Synthesizing Significant Information",
+    "type": "mcq",
+    "question": "What is the first step in synthesizing?",
+    "choices": [
+      "Compare Ideas",
+      "Read and Understand",
+      "Form a Conclusion",
+      "Combine Information"
+    ],
+    "answer": "Read and Understand",
+    "explanation": "You must carefully read each source before selecting or comparing its ideas."
+  },
+  {
+    "id": "q66",
+    "topic": "Synthesizing Significant Information",
+    "type": "mcq",
+    "question": "During which step do you choose the most important and relevant ideas from each text?",
+    "choices": [
+      "Create Understanding",
+      "Identify Key Information",
+      "Compare Ideas",
+      "Form a Conclusion"
+    ],
+    "answer": "Identify Key Information",
+    "explanation": "This step selects the useful details that will contribute to the synthesis."
+  },
+  {
+    "id": "q67",
+    "topic": "Synthesizing Significant Information",
+    "type": "mcq",
+    "question": "Finding similarities and differences between sources is which step?",
+    "choices": [
+      "Read and Understand",
+      "Combine Information",
+      "Compare Ideas",
+      "Create Understanding"
+    ],
+    "answer": "Compare Ideas",
+    "explanation": "Comparison identifies how the sources agree and differ."
+  },
+  {
+    "id": "q68",
+    "topic": "Synthesizing Significant Information",
+    "type": "mcq",
+    "question": "Putting key ideas together into one meaningful paragraph or idea is which step?",
+    "choices": [
+      "Identify Key Information",
+      "Combine Information",
+      "Read and Understand",
+      "Compare Ideas"
+    ],
+    "answer": "Combine Information",
+    "explanation": "Combining connects the selected ideas into one coherent whole."
+  },
+  {
+    "id": "q69",
+    "topic": "Synthesizing Significant Information",
+    "type": "mcq",
+    "question": "Using combined ideas to make a meaningful conclusion is which step?",
+    "choices": [
+      "Form a Conclusion",
+      "Read and Understand",
+      "Identify Key Information",
+      "Compare Ideas"
+    ],
+    "answer": "Form a Conclusion",
+    "explanation": "The conclusion follows from the information brought together from the sources."
+  },
+  {
+    "id": "q70",
+    "topic": "Synthesizing Significant Information",
+    "type": "mcq",
+    "question": "What is the result of the final step, Create Understanding?",
+    "choices": [
+      "A copied paragraph from one source",
+      "A list of unrelated details",
+      "A new understanding built from all the sources",
+      "A title for the sources"
+    ],
+    "answer": "A new understanding built from all the sources",
+    "explanation": "The final result is the learner's own understanding based on the combined information."
+  },
+  {
+    "id": "q71",
+    "topic": "Synthesizing Significant Information",
+    "type": "truefalse",
+    "question": "Similarities are ideas that are alike in two or more sources.",
+    "answer": "True",
+    "explanation": "The term similarities refers to ideas shared by multiple sources."
+  },
+  {
+    "id": "q72",
+    "topic": "Synthesizing Significant Information",
+    "type": "identification",
+    "question": "What do we call details that connect to the topic and are worth including?",
+    "answer": "relevant information",
+    "explanation": "Relevant information contributes directly to the topic being synthesized."
+  },
+  {
+    "id": "q73",
+    "topic": "Synthesizing Significant Information",
+    "type": "truefalse",
+    "question": "A learner who only copies sentences has completed the key work of synthesizing.",
+    "answer": "False",
+    "explanation": "Copying does not connect ideas or form a new conclusion, which are essential parts of synthesis."
+  },
+  {
+    "id": "q74",
+    "topic": "Synthesizing Significant Information",
+    "type": "multiselect",
+    "question": "Which are qualities of a good synthesis?",
+    "choices": [
+      "Includes important ideas from each source",
+      "Connects ideas from different sources",
+      "Uses the writer's own words",
+      "Ends with a clear, meaningful conclusion",
+      "Copies every sentence from each source"
+    ],
+    "answer": [
+      "Includes important ideas from each source",
+      "Connects ideas from different sources",
+      "Uses the writer's own words",
+      "Ends with a clear, meaningful conclusion"
+    ],
+    "explanation": "A strong synthesis selects key ideas, connects them, expresses them in the writer's own words, and reaches a meaningful conclusion."
+  },
+  {
+    "id": "q75",
+    "topic": "Synthesizing Significant Information",
+    "type": "mcq",
+    "question": "Source 1 says recycling reduces garbage. Source 2 says recycling saves energy. Which is the best synthesis?",
+    "choices": [
+      "Recycling reduces garbage.",
+      "Recycling saves energy.",
+      "Recycling helps the environment by reducing waste and saving energy.",
+      "Source 1 is about garbage, while Source 2 is about energy."
+    ],
+    "answer": "Recycling helps the environment by reducing waste and saving energy.",
+    "explanation": "This statement combines both sources and forms a broader conclusion in new wording."
+  },
+  {
+    "id": "q76",
+    "topic": "Synthesizing Significant Information",
+    "type": "truefalse",
+    "question": "A synthesis should include every minor detail from every source.",
+    "answer": "False",
+    "explanation": "A good synthesis includes only the important ideas and relevant details."
+  },
+  {
+    "id": "q77",
+    "topic": "Synthesizing Significant Information",
+    "type": "mcq",
+    "question": "What is missing when a learner copies from sources without connecting their ideas?",
+    "choices": [
+      "Reading the source titles",
+      "Combining information and forming a conclusion",
+      "Using a dictionary",
+      "Adding unrelated examples"
+    ],
+    "answer": "Combining information and forming a conclusion",
+    "explanation": "Synthesis requires linking information and developing a conclusion, not just reproducing text."
+  },
+  {
+    "id": "q78",
+    "topic": "Identifying Text Types",
+    "type": "mcq",
+    "question": "Which text type is written to tell a story?",
+    "choices": [
+      "Informative",
+      "Narrative",
+      "Procedural",
+      "Persuasive"
+    ],
+    "answer": "Narrative",
+    "explanation": "Narratives contain characters, setting, plot, and events."
+  },
+  {
+    "id": "q79",
+    "topic": "Identifying Text Types",
+    "type": "mcq",
+    "question": "Which text type explains or gives information using facts, definitions, and examples?",
+    "choices": [
+      "Descriptive",
+      "Persuasive",
+      "Informative",
+      "Narrative"
+    ],
+    "answer": "Informative",
+    "explanation": "Informative texts aim to teach or explain using factual information."
+  },
+  {
+    "id": "q80",
+    "topic": "Identifying Text Types",
+    "type": "mcq",
+    "question": "Which text type describes a person, place, or thing using sensory details and adjectives?",
+    "choices": [
+      "Procedural",
+      "Descriptive",
+      "Informative",
+      "Narrative"
+    ],
+    "answer": "Descriptive",
+    "explanation": "Descriptive writing helps readers imagine the subject through details and senses."
+  },
+  {
+    "id": "q81",
+    "topic": "Identifying Text Types",
+    "type": "mcq",
+    "question": "Which text type tries to convince readers to believe or do something?",
+    "choices": [
+      "Persuasive",
+      "Narrative",
+      "Procedural",
+      "Descriptive"
+    ],
+    "answer": "Persuasive",
+    "explanation": "Persuasive texts use a claim or opinion, reasons, evidence, and often a call to action."
+  },
+  {
+    "id": "q82",
+    "topic": "Identifying Text Types",
+    "type": "mcq",
+    "question": "Which text type gives steps for doing something?",
+    "choices": [
+      "Informative",
+      "Descriptive",
+      "Procedural",
+      "Persuasive"
+    ],
+    "answer": "Procedural",
+    "explanation": "Procedural texts commonly use numbered steps, command verbs, and materials lists."
+  },
+  {
+    "id": "q83",
+    "topic": "Identifying Text Types",
+    "type": "mcq",
+    "question": "A legend with characters, a setting, and events in order is what text type?",
+    "choices": [
+      "Narrative",
+      "Informative",
+      "Procedural",
+      "Persuasive"
+    ],
+    "answer": "Narrative",
+    "explanation": "A legend tells a story through characters and ordered events."
+  },
+  {
+    "id": "q84",
+    "topic": "Identifying Text Types",
+    "type": "mcq",
+    "question": "A textbook lesson with facts, definitions, and headings is what text type?",
+    "choices": [
+      "Descriptive",
+      "Narrative",
+      "Informative",
+      "Procedural"
+    ],
+    "answer": "Informative",
+    "explanation": "These are clues that the text explains or provides information."
+  },
+  {
+    "id": "q85",
+    "topic": "Identifying Text Types",
+    "type": "mcq",
+    "question": "A passage describing a beach at sunset through colors, sounds, and other sensory details is what text type?",
+    "choices": [
+      "Persuasive",
+      "Descriptive",
+      "Procedural",
+      "Informative"
+    ],
+    "answer": "Descriptive",
+    "explanation": "Sensory details and adjectives are common clues of descriptive writing."
+  },
+  {
+    "id": "q86",
+    "topic": "Identifying Text Types",
+    "type": "mcq",
+    "question": "An advertisement that gives reasons for buying a product and urges readers to act is what text type?",
+    "choices": [
+      "Narrative",
+      "Procedural",
+      "Persuasive",
+      "Descriptive"
+    ],
+    "answer": "Persuasive",
+    "explanation": "An advertisement aims to convince through claims, reasons, and a call to action."
+  },
+  {
+    "id": "q87",
+    "topic": "Identifying Text Types",
+    "type": "mcq",
+    "question": "A recipe with ingredients and numbered commands is what text type?",
+    "choices": [
+      "Informative",
+      "Procedural",
+      "Persuasive",
+      "Narrative"
+    ],
+    "answer": "Procedural",
+    "explanation": "A recipe gives instructions in an ordered sequence."
+  },
+  {
+    "id": "q88",
+    "topic": "Identifying Text Types",
+    "type": "multiselect",
+    "question": "Which clues are associated with persuasive texts?",
+    "choices": [
+      "Opinion or claim",
+      "Reasons",
+      "Evidence",
+      "Call to action",
+      "Characters and plot"
+    ],
+    "answer": [
+      "Opinion or claim",
+      "Reasons",
+      "Evidence",
+      "Call to action"
+    ],
+    "explanation": "Persuasive writing tries to influence the reader and supports its claim with reasons and evidence, often ending with a call to action."
+  },
+  {
+    "id": "q89",
+    "topic": "Identifying Text Types",
+    "type": "multiselect",
+    "question": "Which clues are associated with procedural texts?",
+    "choices": [
+      "Numbered steps",
+      "Command verbs",
+      "Materials list",
+      "Sensory adjectives",
+      "Characters and setting"
+    ],
+    "answer": [
+      "Numbered steps",
+      "Command verbs",
+      "Materials list"
+    ],
+    "explanation": "Procedural texts guide readers through a task using steps, commands, and sometimes a materials list."
+  },
+  {
+    "id": "q90",
+    "topic": "Identifying Text Types",
+    "type": "truefalse",
+    "question": "A news article, textbook lesson, and report are examples of informative texts in this study guide.",
+    "answer": "True",
+    "explanation": "These examples explain or provide information through facts, definitions, and examples."
+  },
+  {
+    "id": "q91",
+    "topic": "Identifying Text Types",
+    "type": "identification",
+    "question": "What text type uses characters, setting, plot, and events in order?",
+    "answer": "narrative",
+    "explanation": "Those elements are the defining clues of a narrative."
+  },
+  {
+    "id": "q92",
+    "topic": "Identifying Text Types",
+    "type": "identification",
+    "question": "What text type uses sensory details and adjectives to describe a subject?",
+    "answer": "descriptive",
+    "explanation": "Sensory details and adjectives help readers picture a person, place, or thing."
+  }
+];
+
+/* Default number of questions offered per attempt when the bank is large.
+   The skill should set sensible option values based on bank size when it
+   fills this template — this fallback just keeps the demo usable. */
+const LENGTH_OPTIONS = (() => {
+  const n = QUIZ_BANK.length;
+  if (n <= 10) return [n];
+  const opts = new Set([Math.min(10, n), Math.min(20, n), Math.min(30, n), n]);
+  return Array.from(opts).filter(v => v > 0).sort((a,b) => a-b);
+})();
+
+/* ---------------- Tabs ---------------- */
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    btn.setAttribute('aria-selected','true');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+  });
+});
+
+/* ---------------- Accordion ---------------- */
+function wireAccordion(root){
+  root.querySelectorAll('.accordion-item').forEach(item => {
+    const header = item.querySelector('.accordion-header');
+    const body = item.querySelector('.accordion-body');
+    header.addEventListener('click', () => toggleAccordionItem(item, body));
+    header.setAttribute('tabindex', '0');
+    header.setAttribute('role', 'button');
+    header.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleAccordionItem(item, body); }
+    });
+  });
+}
+function toggleAccordionItem(item, body){
+  const opening = !item.classList.contains('open');
+  item.classList.toggle('open', opening);
+  body.style.maxHeight = opening ? body.scrollHeight + 'px' : '0px';
+}
+wireAccordion(document.getElementById('accordion-root'));
+
+/* Build the outline list from whatever accordion sections exist, and make
+   each outline entry jump to (and open) its section. */
+(function buildOutline(){
+  const list = document.getElementById('outline-list');
+  const items = document.querySelectorAll('#accordion-root .accordion-item');
+  items.forEach((item, i) => {
+    const title = item.querySelector('.accordion-header h3')?.textContent || `Section ${i+1}`;
+    if (!item.id) item.id = 'section-' + i;
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = '#' + item.id;
+    a.textContent = title;
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const body = item.querySelector('.accordion-body');
+      if (!item.classList.contains('open')) toggleAccordionItem(item, body);
+      item.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+    li.appendChild(a);
+    list.appendChild(li);
+  });
+})();
+
+/* ---------------- Quiz engine ---------------- */
+function shuffle(arr){
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i+1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+let session = [];      // the shuffled subset for this attempt, with per-attempt shuffled choices
+let userAnswers = {};  // id -> user's answer
+let currentIndex = 0;
+
+const lengthSelect = document.getElementById('quiz-length');
+const bankInfo = document.getElementById('bank-info');
+LENGTH_OPTIONS.forEach(n => {
+  const opt = document.createElement('option');
+  opt.value = n; opt.textContent = n === QUIZ_BANK.length ? `${n} (all)` : n;
+  lengthSelect.appendChild(opt);
+});
+lengthSelect.value = LENGTH_OPTIONS[LENGTH_OPTIONS.length - 1];
+bankInfo.textContent = `This reviewer has ${QUIZ_BANK.length} question${QUIZ_BANK.length === 1 ? '' : 's'} in its bank. Each attempt pulls a shuffled set so retakes stay fresh.`;
+
+document.getElementById('start-quiz-btn').addEventListener('click', () => {
+  const n = parseInt(lengthSelect.value, 10);
+  startQuiz(n);
+});
+document.getElementById('retake-btn').addEventListener('click', () => {
+  document.getElementById('quiz-results').hidden = true;
+  document.getElementById('quiz-start').hidden = false;
+});
+
+function startQuiz(n){
+  const picked = shuffle(QUIZ_BANK).slice(0, n);
+  session = picked.map(q => {
+    const clone = JSON.parse(JSON.stringify(q));
+    if (clone.type === 'mcq' || clone.type === 'multiselect'){
+      clone.choices = shuffle(clone.choices);
+    }
+    return clone;
+  });
+  userAnswers = {};
+  currentIndex = 0;
+  document.getElementById('quiz-start').hidden = true;
+  document.getElementById('quiz-results').hidden = true;
+  document.getElementById('quiz-player').hidden = false;
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const q = session[currentIndex];
+  const card = document.getElementById('question-card');
+  const typeLabel = {mcq:'Multiple choice', truefalse:'True or false', multiselect:'Select all that apply', identification:'Identification'}[q.type] || q.type;
+
+  let inner = `<span class="question-type-tag">${typeLabel}</span><h3>${q.question}</h3>`;
+
+  if (q.type === 'mcq'){
+    inner += '<div class="choice-list">' + q.choices.map((c, i) => {
+      const selected = userAnswers[q.id] === c;
+      return `<label class="choice ${selected ? 'selected' : ''}" data-value="${escapeAttr(c)}">
+        <input type="radio" name="choice" ${selected ? 'checked' : ''}>
+        <span class="choice-text">${c}</span>
+      </label>`;
+    }).join('') + '</div>';
+  } else if (q.type === 'truefalse'){
+    inner += '<div class="choice-list">' + ['True','False'].map(label => {
+      const val = label === 'True';
+      const selected = userAnswers[q.id] === val;
+      return `<label class="choice ${selected ? 'selected' : ''}" data-value="${val}">
+        <input type="radio" name="choice" ${selected ? 'checked' : ''}>
+        <span class="choice-text">${label}</span>
+      </label>`;
+    }).join('') + '</div>';
+  } else if (q.type === 'multiselect'){
+    const current = userAnswers[q.id] || [];
+    inner += '<div class="choice-list">' + q.choices.map(c => {
+      const selected = current.includes(c);
+      return `<label class="choice ${selected ? 'selected' : ''}" data-value="${escapeAttr(c)}">
+        <input type="checkbox" ${selected ? 'checked' : ''}>
+        <span class="choice-text">${c}</span>
+      </label>`;
+    }).join('') + '</div>';
+  } else if (q.type === 'identification'){
+    const current = userAnswers[q.id] || '';
+    inner += `<input type="text" class="id-answer-input" id="id-input" placeholder="Type your answer" value="${escapeAttr(current)}">`;
+  }
+
+  card.innerHTML = inner;
+
+  if (q.type === 'mcq' || q.type === 'truefalse'){
+    card.querySelectorAll('.choice').forEach(el => {
+      el.addEventListener('click', () => {
+        const raw = el.dataset.value;
+        userAnswers[q.id] = (q.type === 'truefalse') ? (raw === 'true') : raw;
+        renderQuestion();
+      });
+    });
+  } else if (q.type === 'multiselect'){
+    card.querySelectorAll('.choice').forEach(el => {
+      el.addEventListener('click', () => {
+        const val = el.dataset.value;
+        const arr = new Set(userAnswers[q.id] || []);
+        arr.has(val) ? arr.delete(val) : arr.add(val);
+        userAnswers[q.id] = Array.from(arr);
+        renderQuestion();
+      });
+    });
+  } else if (q.type === 'identification'){
+    document.getElementById('id-input').addEventListener('input', e => {
+      userAnswers[q.id] = e.target.value;
+    });
+  }
+
+  document.getElementById('progress-fill').style.width = `${((currentIndex+1) / session.length) * 100}%`;
+  document.getElementById('progress-label').textContent = `Question ${currentIndex+1} of ${session.length}`;
+  document.getElementById('prev-btn').disabled = currentIndex === 0;
+  const isLast = currentIndex === session.length - 1;
+  document.getElementById('next-btn').hidden = isLast;
+  document.getElementById('submit-btn').hidden = !isLast;
+}
+
+function escapeAttr(str){
+  return String(str).replace(/"/g, '&quot;');
+}
+
+document.getElementById('prev-btn').addEventListener('click', () => {
+  if (currentIndex > 0){ currentIndex--; renderQuestion(); }
+});
+document.getElementById('next-btn').addEventListener('click', () => {
+  if (currentIndex < session.length - 1){ currentIndex++; renderQuestion(); }
+});
+document.getElementById('submit-btn').addEventListener('click', gradeAndShowResults);
+
+function isCorrect(q){
+  const given = userAnswers[q.id];
+  if (given === undefined || given === null) return false;
+  if (q.type === 'mcq') return given === q.answer;
+  if (q.type === 'truefalse') return given === q.answer;
+  if (q.type === 'multiselect'){
+    const a = new Set(given), b = new Set(q.answer);
+    if (a.size !== b.size) return false;
+    for (const v of a) if (!b.has(v)) return false;
+    return true;
+  }
+  if (q.type === 'identification'){
+    const accepted = Array.isArray(q.answer) ? q.answer : [q.answer];
+    const norm = s => String(s).trim().toLowerCase();
+    return accepted.some(a => norm(a) === norm(given));
+  }
+  return false;
+}
+
+function formatAnswer(q, val){
+  if (val === undefined || val === null || val === '') return '(no answer)';
+  if (q.type === 'truefalse') return val ? 'True' : 'False';
+  if (q.type === 'multiselect') return Array.isArray(val) ? val.join(', ') : val;
+  return String(val);
+}
+
+function gradeAndShowResults(){
+  let correctCount = 0;
+  const reviewRoot = document.getElementById('review-root');
+  reviewRoot.innerHTML = '';
+
+  session.forEach((q, i) => {
+    const correct = isCorrect(q);
+    if (correct) correctCount++;
+
+    const item = document.createElement('div');
+    item.className = 'accordion-item review-item ' + (correct ? 'correct' : 'incorrect');
+    item.innerHTML = `
+      <div class="accordion-header">
+        <h3><span class="status-dot"></span>Q${i+1}. ${q.question}</h3>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">
+          <p class="review-your-answer"><strong>Your answer:</strong> ${formatAnswer(q, userAnswers[q.id])}</p>
+          ${correct ? '' : `<p class="review-correct-answer"><strong>Correct answer:</strong> ${formatAnswer(q, q.answer)}</p>`}
+          ${q.explanation ? `<p class="review-explanation">${q.explanation}</p>` : ''}
+        </div>
+      </div>`;
+    reviewRoot.appendChild(item);
+  });
+
+  wireAccordion(reviewRoot);
+
+  const pct = Math.round((correctCount / session.length) * 100);
+  document.getElementById('score-big').textContent = `${pct}%`;
+  document.getElementById('score-summary').textContent = `${correctCount} out of ${session.length} correct`;
+
+  document.getElementById('quiz-player').hidden = true;
+  document.getElementById('quiz-results').hidden = false;
+}
+</script>
+</body>
+</html>
